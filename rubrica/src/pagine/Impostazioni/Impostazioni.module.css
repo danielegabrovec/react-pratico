@@ -1,0 +1,9 @@
+.sezioni {
+  display: grid;
+  gap: 26px;
+}
+
+.titolo {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}

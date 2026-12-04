@@ -1,0 +1,46 @@
+:root {
+  --foglio: #ffffff;
+  --sfondo: #eef3f7;
+  --inchiostro: #1c2b3a;
+  --tenue: #566879;
+  --blu: #2b5f8a;
+  --blu-chiaro: #dfeaf3;
+  --riga: #cfdbe5;
+  --giallo: #b97a00;
+  --rosso: #b3362f;
+  --raggio: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--inchiostro);
+  background: var(--sfondo);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blu);
+  outline-offset: 2px;
+}

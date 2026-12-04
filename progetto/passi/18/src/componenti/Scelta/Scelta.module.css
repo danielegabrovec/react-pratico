@@ -1,0 +1,30 @@
+.scelta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.scelta legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.opzione {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  background: var(--foglio);
+  border: 1px solid var(--riga);
+  border-radius: var(--raggio);
+  cursor: pointer;
+}
+
+.opzione:has(:checked) {
+  color: var(--blu);
+  border-color: var(--blu);
+}

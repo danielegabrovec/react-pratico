@@ -1,0 +1,6 @@
+export { default as Avatar } from './Avatar/Avatar.jsx'
+export { default as Bottone } from './Bottone/Bottone.jsx'
+export { default as ElencoContatti } from './ElencoContatti/ElencoContatti.jsx'
+export { default as Icona } from './Icona/Icona.jsx'
+export { default as Menu } from './Menu/Menu.jsx'
+export { default as SchedaContatto } from './SchedaContatto/SchedaContatto.jsx'

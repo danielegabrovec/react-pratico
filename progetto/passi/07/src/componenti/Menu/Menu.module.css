@@ -1,0 +1,29 @@
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.voce {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--raggio);
+  color: var(--tenue);
+  background: transparent;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.voce:hover {
+  color: var(--blu);
+}
+
+.attiva {
+  color: var(--blu);
+  background: var(--blu-chiaro);
+}

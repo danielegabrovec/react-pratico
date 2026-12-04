@@ -1,0 +1,14 @@
+.modulo {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: var(--foglio);
+  border: 1px solid var(--riga);
+  border-radius: var(--raggio);
+}
+
+.coppia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}

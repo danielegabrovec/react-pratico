@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+
+  --foglio: light-dark(#ffffff, #1b2936);
+  --sfondo: light-dark(#eef3f7, #121c26);
+  --inchiostro: light-dark(#1c2b3a, #e6edf3);
+  --tenue: light-dark(#566879, #a3b4c3);
+  --blu: light-dark(#2b5f8a, #8fc1ea);
+  --blu-chiaro: light-dark(#dfeaf3, #26394a);
+  --su-colore: light-dark(#ffffff, #10202e);
+  --riga: light-dark(#cfdbe5, #354859);
+  --giallo: light-dark(#b97a00, #f0bd4a);
+  --rosso: light-dark(#b3362f, #ff9c93);
+  --raggio: 10px;
+}
+
+:root[data-tema='chiaro'] {
+  color-scheme: light;
+}
+
+:root[data-tema='scuro'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--inchiostro);
+  background: var(--sfondo);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blu);
+  outline-offset: 2px;
+}

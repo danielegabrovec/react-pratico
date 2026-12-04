@@ -1,0 +1,40 @@
+.testata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px 20px;
+  background: var(--foglio);
+  border-bottom: 1px solid var(--riga);
+}
+
+.marchio {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.contenuto {
+  max-width: 760px;
+  padding: 24px 20px 48px;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .testata {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+    padding: 6px;
+    border-top: 1px solid var(--riga);
+    border-bottom: 0;
+  }
+
+  .marchio {
+    display: none;
+  }
+
+  .contenuto {
+    padding: 18px 14px 96px;
+  }
+}

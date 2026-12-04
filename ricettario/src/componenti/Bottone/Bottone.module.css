@@ -1,0 +1,32 @@
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--raggio);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bottone:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pieno {
+  color: var(--su-colore);
+  background: var(--blu);
+}
+
+.leggero {
+  color: var(--blu);
+  background: var(--foglio);
+  border-color: var(--riga);
+}
+
+.pericolo {
+  color: var(--su-colore);
+  background: var(--rosso);
+}

@@ -1,0 +1,458 @@
+{
+ "sql:SELECT": {
+  "sql": "SELECT nome, telefono\nFROM contatti\nORDER BY id LIMIT 3;",
+  "esito": "nome   | telefono\nAnna   | 333 000 0101\nMarco  | 333 000 0102\nGiulia | 333 000 0103"
+ },
+ "sql:WHERE": {
+  "sql": "SELECT nome FROM contatti\nWHERE gruppo = 'Lavoro'\nORDER BY nome;",
+  "esito": "nome\nDavide\nLuca\nMarco"
+ },
+ "sql:AND, OR, NOT": {
+  "sql": "SELECT nome FROM contatti\nWHERE (gruppo = 'Amici' OR gruppo = 'Famiglia')\n  AND NOT nome = 'Anna'\nORDER BY nome;",
+  "esito": "nome\nElena\nGiulia\nPaolo\nSara"
+ },
+ "sql:ORDER BY": {
+  "sql": "SELECT nome, gruppo FROM contatti\nORDER BY gruppo, nome DESC\nLIMIT 4;",
+  "esito": "nome   | gruppo\nSara   | Amici\nGiulia | Amici\nElena  | Amici\nPaolo  | Famiglia"
+ },
+ "sql:LIMIT e OFFSET": {
+  "sql": "SELECT nome FROM contatti\nORDER BY id LIMIT 2 OFFSET 2;",
+  "esito": "nome\nGiulia\nLuca"
+ },
+ "sql:DISTINCT": {
+  "sql": "SELECT DISTINCT gruppo FROM contatti\nORDER BY gruppo;",
+  "esito": "gruppo\nAmici\nFamiglia\nLavoro"
+ },
+ "sql:AS": {
+  "sql": "SELECT nome AS persona FROM contatti\nWHERE id = 1;",
+  "esito": "persona\nAnna"
+ },
+ "sql:IN": {
+  "sql": "SELECT nome FROM contatti\nWHERE id IN (1, 4) ORDER BY id;",
+  "esito": "nome\nAnna\nLuca"
+ },
+ "sql:BETWEEN": {
+  "sql": "SELECT nome FROM contatti\nWHERE id BETWEEN 2 AND 4 ORDER BY id;",
+  "esito": "nome\nMarco\nGiulia\nLuca"
+ },
+ "sql:IS NULL": {
+  "sql": "SELECT COUNT(*) AS senza_email\nFROM contatti WHERE email IS NULL;",
+  "esito": "senza_email\n0"
+ },
+ "sql:LIKE": {
+  "sql": "SELECT nome, cognome FROM contatti\nWHERE cognome LIKE '%ar%';",
+  "esito": "nome   | cognome\nDavide | Marini"
+ },
+ "sql:CASE": {
+  "sql": "SELECT nome,\n  CASE WHEN id < 3 THEN 'vecchio' ELSE 'nuovo' END AS tipo\nFROM contatti WHERE id IN (1, 8) ORDER BY id;",
+  "esito": "nome   | tipo\nAnna   | vecchio\nDavide | nuovo"
+ },
+ "sql:COALESCE": {
+  "sql": "SELECT COALESCE(NULL, 'Senza email') AS email;",
+  "esito": "email\nSenza email"
+ },
+ "sql:NULLIF": {
+  "sql": "SELECT COALESCE(NULLIF('', ''), 'Senza nome') AS nome;",
+  "esito": "nome\nSenza nome"
+ },
+ "sql:||": {
+  "sql": "SELECT nome || ' ' || cognome AS intero\nFROM contatti WHERE id = 1;",
+  "esito": "intero\nAnna Bianchi"
+ },
+ "sql:UPPER e LOWER": {
+  "sql": "SELECT UPPER(nome) AS grande, LENGTH(nome) AS lettere\nFROM contatti WHERE id = 1;",
+  "esito": "grande | lettere\nANNA   | 4"
+ },
+ "sql:TRIM e REPLACE": {
+  "sql": "SELECT REPLACE(TRIM('  333 000 '), ' ', '') AS numero;",
+  "esito": "numero\n333000"
+ },
+ "sql:SUBSTR": {
+  "sql": "SELECT SUBSTR('Trieste', 1, 3) AS inizio;",
+  "esito": "inizio\nTri"
+ },
+ "sql:ROUND": {
+  "sql": "SELECT ROUND(12.345, 1) AS euro;",
+  "esito": "euro\n12.3"
+ },
+ "sql:Divisione con i decimali": {
+  "sql": "SELECT 7 / 2 AS intera, ROUND(7 / 2.0, 1) AS decimale;",
+  "esito": "intera | decimale\n3      | 3.5"
+ },
+ "sql:COUNT": {
+  "sql": "SELECT COUNT(*) AS totale FROM contatti;",
+  "esito": "totale\n8"
+ },
+ "sql:COUNT(DISTINCT …)": {
+  "sql": "SELECT COUNT(DISTINCT gruppo) AS gruppi FROM contatti;",
+  "esito": "gruppi\n3"
+ },
+ "sql:GROUP BY": {
+  "sql": "SELECT gruppo, COUNT(*) AS quanti\nFROM contatti GROUP BY gruppo\nORDER BY quanti DESC, gruppo;",
+  "esito": "gruppo   | quanti\nAmici    | 3\nLavoro   | 3\nFamiglia | 2"
+ },
+ "sql:HAVING": {
+  "sql": "SELECT gruppo, COUNT(*) AS quanti\nFROM contatti GROUP BY gruppo\nHAVING COUNT(*) > 2 ORDER BY gruppo;",
+  "esito": "gruppo | quanti\nAmici  | 3\nLavoro | 3"
+ },
+ "sql:SUM, MIN, MAX": {
+  "sql": "SELECT SUM(minuti) AS totale,\n  MIN(minuti) AS corta, MAX(minuti) AS lunga\nFROM chiamate;",
+  "esito": "totale | corta | lunga\n23     | 4     | 12"
+ },
+ "sql:FILTER": {
+  "sql": "SELECT COUNT(*) AS tutti,\n  COUNT(*) FILTER (WHERE gruppo = 'Lavoro') AS colleghi\nFROM contatti;",
+  "esito": "tutti | colleghi\n8     | 3"
+ },
+ "sql:JOIN": {
+  "sql": "SELECT c.nome, h.minuti\nFROM contatti c\nJOIN chiamate h ON h.contatto_id = c.id\nORDER BY h.id;",
+  "esito": "nome  | minuti\nAnna  | 12\nMarco | 4\nAnna  | 7"
+ },
+ "sql:LEFT JOIN": {
+  "sql": "SELECT c.nome, COUNT(h.id) AS chiamate\nFROM contatti c\nLEFT JOIN chiamate h ON h.contatto_id = c.id\nWHERE c.id <= 3\nGROUP BY c.id, c.nome ORDER BY c.id;",
+  "esito": "nome   | chiamate\nAnna   | 2\nMarco  | 1\nGiulia | 0"
+ },
+ "sql:Chi non ha corrispondenze": {
+  "sql": "SELECT c.nome FROM contatti c\nLEFT JOIN chiamate h ON h.contatto_id = c.id\nWHERE h.id IS NULL\nORDER BY c.nome LIMIT 3;",
+  "esito": "nome\nDavide\nElena\nGiulia"
+ },
+ "sql:EXISTS": {
+  "sql": "SELECT nome FROM contatti c\nWHERE EXISTS (SELECT 1 FROM chiamate h\n  WHERE h.contatto_id = c.id)\nORDER BY nome;",
+  "esito": "nome\nAnna\nMarco"
+ },
+ "sql:Ricerca dentro una ricerca": {
+  "sql": "SELECT contatto_id, minuti FROM chiamate\nWHERE minuti > (SELECT AVG(minuti) FROM chiamate);",
+  "esito": "contatto_id | minuti\n1           | 12"
+ },
+ "sql:WITH": {
+  "sql": "WITH totali AS (\n  SELECT contatto_id, SUM(minuti) AS minuti\n  FROM chiamate GROUP BY contatto_id\n)\nSELECT c.nome, t.minuti FROM totali t\nJOIN contatti c ON c.id = t.contatto_id\nORDER BY t.minuti DESC;",
+  "esito": "nome  | minuti\nAnna  | 19\nMarco | 4"
+ },
+ "sql:UNION": {
+  "sql": "SELECT nome FROM gruppi\nUNION\nSELECT gruppo FROM contatti\nORDER BY nome;",
+  "esito": "nome\nAmici\nFamiglia\nLavoro"
+ },
+ "sql:Tabella a ponte": {
+  "sql": "CREATE TABLE appartenenze (\n  contatto_id INTEGER NOT NULL REFERENCES contatti (id) ON DELETE CASCADE,\n  gruppo_id INTEGER NOT NULL REFERENCES gruppi (id) ON DELETE CASCADE,\n  PRIMARY KEY (contatto_id, gruppo_id)\n);\nINSERT INTO appartenenze VALUES (1, 1), (1, 2);\nSELECT g.nome FROM appartenenze a\nJOIN gruppi g ON g.id = a.gruppo_id\nWHERE a.contatto_id = 1 ORDER BY g.nome;",
+  "esito": "nome\nAmici\nFamiglia"
+ },
+ "sql:ROW_NUMBER": {
+  "sql": "SELECT ROW_NUMBER() OVER (ORDER BY nome) AS n, nome\nFROM contatti ORDER BY n LIMIT 3;",
+  "esito": "n | nome\n1 | Anna\n2 | Davide\n3 | Elena"
+ },
+ "sql:La più lunga per ognuno": {
+  "sql": "SELECT contatto_id, minuti FROM (\n  SELECT contatto_id, minuti, ROW_NUMBER() OVER (\n    PARTITION BY contatto_id ORDER BY minuti DESC\n  ) AS posto\n  FROM chiamate\n) AS ordinate\nWHERE posto = 1 ORDER BY contatto_id;",
+  "esito": "contatto_id | minuti\n1           | 12\n2           | 4"
+ },
+ "sql:RANK": {
+  "sql": "SELECT minuti, RANK() OVER (ORDER BY minuti DESC) AS posto\nFROM chiamate ORDER BY posto;",
+  "esito": "minuti | posto\n12     | 1\n7      | 2\n4      | 3"
+ },
+ "sql:Totale progressivo": {
+  "sql": "SELECT id, minuti, SUM(minuti) OVER (ORDER BY id) AS finora\nFROM chiamate ORDER BY id;",
+  "esito": "id | minuti | finora\n1  | 12     | 12\n2  | 4      | 16\n3  | 7      | 23"
+ },
+ "sql:LAG": {
+  "sql": "SELECT id, minuti,\n  minuti - LAG(minuti) OVER (ORDER BY id) AS differenza\nFROM chiamate ORDER BY id;",
+  "esito": "id | minuti | differenza\n1  | 12     | NULL\n2  | 4      | -8\n3  | 7      | 3"
+ },
+ "sql:INSERT": {
+  "sql": "INSERT INTO gruppi (nome) VALUES ('Palestra')\nRETURNING id, nome;",
+  "esito": "id | nome\n4  | Palestra"
+ },
+ "sql:INSERT di più righe": {
+  "sql": "INSERT INTO gruppi (nome) VALUES ('Palestra'), ('Vicini')\nRETURNING nome;",
+  "esito": "nome\nPalestra\nVicini"
+ },
+ "sql:UPDATE": {
+  "sql": "UPDATE contatti SET gruppo = 'Amici'\nWHERE id = 2 RETURNING nome, gruppo;",
+  "esito": "nome  | gruppo\nMarco | Amici"
+ },
+ "sql:DELETE": {
+  "sql": "DELETE FROM contatti\nWHERE id = 8 RETURNING nome;",
+  "esito": "nome\nDavide"
+ },
+ "sql:ON CONFLICT": {
+  "sql": "INSERT INTO gruppi (id, nome) VALUES (1, 'Parenti')\nON CONFLICT (id) DO UPDATE SET nome = excluded.nome\nRETURNING id, nome;",
+  "esito": "id | nome\n1  | Parenti"
+ },
+ "sql:Copiare da un’altra tabella": {
+  "sql": "INSERT INTO gruppi (nome)\nSELECT DISTINCT gruppo || ' 2' FROM contatti\nWHERE gruppo = 'Lavoro'\nRETURNING nome;",
+  "esito": "nome\nLavoro 2"
+ },
+ "sql:Transazione": {
+  "sql": "BEGIN;\nDELETE FROM chiamate;\nROLLBACK;\nSELECT COUNT(*) AS ancora_qui FROM chiamate;",
+  "esito": "ancora_qui\n3"
+ },
+ "sql:Regole sulle colonne": {
+  "sql": "CREATE TABLE prove (\n  codice TEXT NOT NULL UNIQUE,\n  eta INTEGER CHECK (eta >= 0),\n  stato TEXT NOT NULL DEFAULT 'nuovo'\n);\nINSERT INTO prove (codice, eta) VALUES ('A1', 5)\nRETURNING codice, stato;",
+  "esito": "codice | stato\nA1     | nuovo"
+ },
+ "sql:REFERENCES": {
+  "sql": "CREATE TABLE note (\n  contatto_id INTEGER NOT NULL REFERENCES contatti (id) ON DELETE CASCADE,\n  testo TEXT NOT NULL\n);\nINSERT INTO note VALUES (4, 'Ciao');\nDELETE FROM contatti WHERE id = 4;\nSELECT COUNT(*) AS note_rimaste FROM note;",
+  "esito": "note_rimaste\n0"
+ },
+ "sql:ALTER TABLE": {
+  "sql": "ALTER TABLE contatti ADD COLUMN citta TEXT;\nALTER TABLE contatti RENAME COLUMN citta TO comune;\nSELECT nome, comune FROM contatti WHERE id = 1;",
+  "esito": "nome | comune\nAnna | NULL"
+ },
+ "sql:CREATE INDEX": {
+  "sql": "CREATE INDEX contatti_cognome ON contatti (cognome);\nSELECT nome FROM contatti WHERE cognome = 'Conti';",
+  "esito": "nome\nMarco"
+ },
+ "sql:Indice senza doppioni": {
+  "sql": "CREATE UNIQUE INDEX email_unica ON contatti (email)\nWHERE email <> '';\nSELECT COUNT(*) AS contatti FROM contatti;",
+  "esito": "contatti\n8"
+ },
+ "sql:CREATE VIEW": {
+  "sql": "CREATE VIEW colleghi AS\n  SELECT nome FROM contatti WHERE gruppo = 'Lavoro';\nSELECT COUNT(*) AS colleghi FROM colleghi;",
+  "esito": "colleghi\n3"
+ },
+ "sql:DROP TABLE": {
+  "sql": "DROP TABLE IF EXISTS chiamate;",
+  "esito": "Fatto"
+ },
+ "sqlite:Numero automatico": {
+  "sql": "CREATE TABLE note (\n  id INTEGER PRIMARY KEY,\n  testo TEXT NOT NULL\n);\nINSERT INTO note (testo) VALUES ('ciao') RETURNING id;",
+  "esito": "id\n1"
+ },
+ "sqlite:STRICT": {
+  "sql": "CREATE TABLE prezzi (euro INTEGER) STRICT;\nINSERT INTO prezzi VALUES ('gratis');",
+  "esito": "Errore: cannot store TEXT value in INTEGER column prezzi.euro"
+ },
+ "sqlite:I cinque tipi": {
+  "sql": "SELECT typeof(1) AS a, typeof(1.5) AS b,\n  typeof('x') AS c, typeof(NULL) AS d;",
+  "esito": "a       | b    | c    | d\ninteger | real | text | null"
+ },
+ "sqlite:Vero e falso": {
+  "sql": "SELECT nome FROM contatti\nWHERE preferito = 1 ORDER BY nome;",
+  "esito": "nome\nAnna\nGiulia\nPaolo"
+ },
+ "sqlite:Colonna calcolata": {
+  "sql": "CREATE TABLE righe (\n  prezzo REAL, quanti INTEGER,\n  totale REAL GENERATED ALWAYS AS (prezzo * quanti)\n);\nINSERT INTO righe (prezzo, quanti) VALUES (2.5, 4);\nSELECT totale FROM righe;",
+  "esito": "totale\n10"
+ },
+ "sqlite:Cambiare una regola": {
+  "sql": "CREATE TABLE gruppi_nuova (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL UNIQUE\n);\nINSERT INTO gruppi_nuova SELECT id, nome FROM gruppi;\nDROP TABLE gruppi;\nALTER TABLE gruppi_nuova RENAME TO gruppi;\nSELECT COUNT(*) AS gruppi FROM gruppi;",
+  "esito": "gruppi\n3"
+ },
+ "sqlite:Oggi e adesso": {
+  "sql": "SELECT length(date('now')) AS lunga,\n  datetime('2027-05-12 10:30') AS ora;",
+  "esito": "lunga | ora\n10    | 2027-05-12 10:30:00"
+ },
+ "sqlite:Data all’italiana": {
+  "sql": "SELECT strftime('%d/%m/%Y', '2027-05-12') AS giorno;",
+  "esito": "giorno\n12/05/2027"
+ },
+ "sqlite:Aggiungere giorni": {
+  "sql": "SELECT date('2027-05-28', '+7 days') AS dopo,\n  date('2027-05-28', 'start of month') AS inizio;",
+  "esito": "dopo       | inizio\n2027-06-04 | 2027-05-01"
+ },
+ "sqlite:Giorni tra due date": {
+  "sql": "SELECT CAST(julianday('2027-05-12')\n  - julianday('2027-05-01') AS INTEGER) AS giorni;",
+  "esito": "giorni\n11"
+ },
+ "sqlite:Raggruppare per mese": {
+  "sql": "SELECT strftime('%Y-%m', giorno) AS mese, SUM(minuti) AS minuti\nFROM chiamate GROUP BY mese ORDER BY mese;",
+  "esito": "mese    | minuti\n2027-05 | 16\n2027-06 | 7"
+ },
+ "sqlite:Ignorare le maiuscole": {
+  "sql": "SELECT nome FROM contatti\nWHERE nome LIKE 'ANNA';",
+  "esito": "nome\nAnna"
+ },
+ "sqlite:COLLATE NOCASE": {
+  "sql": "SELECT nome FROM contatti\nWHERE nome = 'anna' COLLATE NOCASE;",
+  "esito": "nome\nAnna"
+ },
+ "sqlite:GLOB": {
+  "sql": "SELECT nome FROM contatti\nWHERE nome GLOB 'A*' ORDER BY nome;",
+  "esito": "nome\nAnna"
+ },
+ "sqlite:Ricerca per parole": {
+  "sql": "CREATE VIRTUAL TABLE appunti USING fts5(testo);\nINSERT INTO appunti VALUES ('comprare il pane'), ('chiamare Anna');\nSELECT testo FROM appunti WHERE appunti MATCH 'anna';",
+  "esito": "testo\nchiamare Anna"
+ },
+ "sqlite:Unire i valori di un gruppo": {
+  "sql": "SELECT group_concat(nome, ', ' ORDER BY nome) AS nomi\nFROM contatti WHERE gruppo = 'Lavoro';",
+  "esito": "nomi\nDavide, Luca, Marco"
+ },
+ "sqlite:Leggere una voce": {
+  "sql": "SELECT '{\"nome\":\"Anna\"}' ->> 'nome' AS nome;",
+  "esito": "nome\nAnna"
+ },
+ "sqlite:Da elenco a righe": {
+  "sql": "SELECT value AS gruppo\nFROM json_each('[\"Amici\",\"Lavoro\"]');",
+  "esito": "gruppo\nAmici\nLavoro"
+ },
+ "sqlite:Da righe a JSON": {
+  "sql": "SELECT json_group_array(json_object('id', id, 'nome', nome)) AS dati\nFROM gruppi;",
+  "esito": "dati\n[{\"id\":1,\"nome\":\"Famiglia\"},{\"id\":2,\"nome\":\"Amici\"},{\"id\":3,\"nome\":\"Lavoro\"}]"
+ },
+ "sqlite:Cambiare una voce": {
+  "sql": "SELECT json_set('{\"tema\":\"chiaro\"}', '$.tema', 'scuro') AS scelte;",
+  "esito": "scelte\n{\"tema\":\"scuro\"}"
+ },
+ "sqlite:Chiavi esterne": {
+  "sql": "PRAGMA foreign_keys = ON;\nPRAGMA foreign_keys;",
+  "esito": "foreign_keys\n1"
+ },
+ "sqlite:Elenco delle tabelle": {
+  "sql": "SELECT name FROM sqlite_schema\nWHERE type = 'table' ORDER BY name;",
+  "esito": "name\nchiamate\ncontatti\ngruppi"
+ },
+ "sqlite:Colonne di una tabella": {
+  "sql": "SELECT name, type FROM pragma_table_info('gruppi');",
+  "esito": "name | type\nid   | INTEGER\nnome | TEXT"
+ },
+ "sqlite:Perché è lento?": {
+  "sql": "EXPLAIN QUERY PLAN\nSELECT * FROM contatti WHERE cognome = 'Conti';",
+  "esito": "id | parent | notused | detail\n2  | 0      | 216     | SCAN contatti"
+ },
+ "sqlite:Versione della struttura": {
+  "sql": "PRAGMA user_version = 3;\nPRAGMA user_version;",
+  "esito": "user_version\n3"
+ },
+ "sqlite:Azione automatica": {
+  "sql": "CREATE TABLE registro (cosa TEXT);\nCREATE TRIGGER nuovo_gruppo AFTER INSERT ON gruppi BEGIN\n  INSERT INTO registro VALUES ('aggiunto ' || NEW.nome);\nEND;\nINSERT INTO gruppi (nome) VALUES ('Vicini');\nSELECT cosa FROM registro;",
+  "esito": "cosa\naggiunto Vicini"
+ },
+ "postgresql:Numero automatico": {
+  "sql": "CREATE TABLE note (\n  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  testo TEXT NOT NULL\n);\nINSERT INTO note (testo) VALUES ('ciao') RETURNING id;",
+  "esito": "id\n1"
+ },
+ "postgresql:Codice unico": {
+  "sql": "CREATE TABLE inviti (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  email TEXT NOT NULL\n);\nINSERT INTO inviti (email) VALUES ('anna@example.com')\nRETURNING length(id::text) AS lunghezza;",
+  "esito": "lunghezza\n36"
+ },
+ "postgresql:Soldi": {
+  "sql": "SELECT 0.1::real::float8 AS impreciso,\n  0.1::numeric(10,2) AS esatto;",
+  "esito": "impreciso           | esatto\n0.10000000149011612 | 0.10"
+ },
+ "postgresql:Vero e falso": {
+  "sql": "SELECT nome FROM contatti\nWHERE preferito ORDER BY nome;",
+  "esito": "nome\nAnna\nGiulia\nPaolo"
+ },
+ "postgresql:Cambiare tipo": {
+  "sql": "SELECT '42'::integer + 1 AS numero;",
+  "esito": "numero\n43"
+ },
+ "postgresql:Elenco di valori ammessi": {
+  "sql": "CREATE TYPE stato AS ENUM ('nuovo', 'letto', 'chiuso');\nSELECT 'letto'::stato AS stato, 'letto'::stato > 'nuovo' AS dopo;",
+  "esito": "stato | dopo\nletto | true"
+ },
+ "postgresql:Elenco in una colonna": {
+  "sql": "SELECT ARRAY['Amici', 'Lavoro'] AS gruppi,\n  'Amici' = ANY (ARRAY['Amici', 'Lavoro']) AS amico;",
+  "esito": "gruppi         | amico\n{Amici,Lavoro} | true"
+ },
+ "postgresql:Colonna calcolata": {
+  "sql": "CREATE TABLE righe (\n  prezzo NUMERIC(10,2), quanti INTEGER,\n  totale NUMERIC(10,2) GENERATED ALWAYS AS (prezzo * quanti) STORED\n);\nINSERT INTO righe (prezzo, quanti) VALUES (2.50, 4) RETURNING totale;",
+  "esito": "totale\n10.00"
+ },
+ "postgresql:Cambiare una colonna": {
+  "sql": "ALTER TABLE gruppi ALTER COLUMN nome SET DEFAULT 'Altro';\nALTER TABLE gruppi ADD CONSTRAINT nome_pieno CHECK (nome <> '');\nINSERT INTO gruppi DEFAULT VALUES RETURNING nome;",
+  "esito": "nome\nAltro"
+ },
+ "postgresql:Momento preciso": {
+  "sql": "CREATE TABLE eventi (quando TIMESTAMPTZ NOT NULL DEFAULT now());\nINSERT INTO eventi DEFAULT VALUES;\nSELECT quando <= now() AS passato FROM eventi;",
+  "esito": "passato\ntrue"
+ },
+ "postgresql:Data all’italiana": {
+  "sql": "SELECT to_char(DATE '2027-05-12', 'DD/MM/YYYY') AS giorno;",
+  "esito": "giorno\n12/05/2027"
+ },
+ "postgresql:Aggiungere tempo": {
+  "sql": "SELECT (DATE '2027-05-28' + INTERVAL '1 month')::date AS dopo;",
+  "esito": "dopo\n2027-06-28"
+ },
+ "postgresql:Giorni tra due date": {
+  "sql": "SELECT DATE '2027-05-12' - DATE '2027-05-01' AS giorni;",
+  "esito": "giorni\n11"
+ },
+ "postgresql:Raggruppare per mese": {
+  "sql": "SELECT date_trunc('month', giorno)::date AS mese, SUM(minuti) AS minuti\nFROM chiamate GROUP BY mese ORDER BY mese;",
+  "esito": "mese       | minuti\n2027-05-01 | 16\n2027-06-01 | 7"
+ },
+ "postgresql:Estrarre una parte": {
+  "sql": "SELECT EXTRACT(YEAR FROM DATE '2027-05-12') AS anno,\n  EXTRACT(ISODOW FROM DATE '2027-05-12') AS giorno;",
+  "esito": "anno | giorno\n2027 | 3"
+ },
+ "postgresql:Tutti i giorni": {
+  "sql": "SELECT g::date AS giorno, COALESCE(SUM(c.minuti), 0) AS minuti\nFROM generate_series(DATE '2027-05-02', DATE '2027-05-04', INTERVAL '1 day') g\nLEFT JOIN chiamate c ON c.giorno = g::date\nGROUP BY g ORDER BY g;",
+  "esito": "giorno     | minuti\n2027-05-02 | 0\n2027-05-03 | 12\n2027-05-04 | 4"
+ },
+ "postgresql:ILIKE": {
+  "sql": "SELECT nome FROM contatti\nWHERE nome ILIKE 'ANNA';",
+  "esito": "nome\nAnna"
+ },
+ "postgresql:Espressione regolare": {
+  "sql": "SELECT nome FROM contatti\nWHERE nome ~* '^a' ORDER BY nome;",
+  "esito": "nome\nAnna"
+ },
+ "postgresql:Ricerca per parole": {
+  "sql": "SELECT to_tsvector('italian', 'Comprare le mele verdi')\n  @@ plainto_tsquery('italian', 'mela') AS trovato;",
+  "esito": "trovato\ntrue"
+ },
+ "postgresql:Unire i valori di un gruppo": {
+  "sql": "SELECT string_agg(nome, ', ' ORDER BY nome) AS nomi\nFROM contatti WHERE gruppo = 'Lavoro';",
+  "esito": "nomi\nDavide, Luca, Marco"
+ },
+ "postgresql:Dividere un testo": {
+  "sql": "SELECT string_to_table('Anna,Marco', ',') AS nome;",
+  "esito": "nome\nAnna\nMarco"
+ },
+ "postgresql:Leggere una voce": {
+  "sql": "SELECT '{\"nome\":\"Anna\"}'::jsonb ->> 'nome' AS nome;",
+  "esito": "nome\nAnna"
+ },
+ "postgresql:Contiene?": {
+  "sql": "SELECT '{\"tema\":\"scuro\",\"lingua\":\"it\"}'::jsonb\n  @> '{\"tema\":\"scuro\"}' AS scuro;",
+  "esito": "scuro\ntrue"
+ },
+ "postgresql:Da elenco a righe": {
+  "sql": "SELECT valore FROM\njsonb_array_elements_text('[\"Amici\",\"Lavoro\"]') AS valore;",
+  "esito": "valore\nAmici\nLavoro"
+ },
+ "postgresql:Da righe a JSON": {
+  "sql": "SELECT jsonb_agg(to_jsonb(g) ORDER BY g.id) AS dati FROM gruppi g;",
+  "esito": "dati\n[{\"id\":1,\"nome\":\"Famiglia\"},{\"id\":2,\"nome\":\"Amici\"},{\"id\":3,\"nome\":\"Lavoro\"}]"
+ },
+ "postgresql:Cambiare una voce": {
+  "sql": "SELECT '{\"tema\":\"chiaro\"}'::jsonb || '{\"tema\":\"scuro\"}' AS scelte;",
+  "esito": "scelte\n{\"tema\":\"scuro\"}"
+ },
+ "postgresql:Contatto con le sue chiamate": {
+  "sql": "SELECT jsonb_build_object(\n  'nome', c.nome,\n  'chiamate', (SELECT jsonb_agg(h.minuti ORDER BY h.id)\n    FROM chiamate h WHERE h.contatto_id = c.id)\n) AS contatto\nFROM contatti c WHERE c.id = 1;",
+  "esito": "contatto\n{\"nome\":\"Anna\",\"chiamate\":[12,7]}"
+ },
+ "postgresql:DISTINCT ON": {
+  "sql": "SELECT DISTINCT ON (contatto_id) contatto_id, minuti\nFROM chiamate ORDER BY contatto_id, minuti DESC;",
+  "esito": "contatto_id | minuti\n1           | 12\n2           | 4"
+ },
+ "postgresql:LATERAL": {
+  "sql": "SELECT c.nome, h.minuti FROM contatti c\nCROSS JOIN LATERAL (\n  SELECT minuti FROM chiamate\n  WHERE contatto_id = c.id ORDER BY id DESC LIMIT 2\n) h ORDER BY c.nome, h.minuti;",
+  "esito": "nome  | minuti\nAnna  | 7\nAnna  | 12\nMarco | 4"
+ },
+ "postgresql:Percentuale sul totale": {
+  "sql": "SELECT gruppo, round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS percento\nFROM contatti GROUP BY gruppo ORDER BY gruppo;",
+  "esito": "gruppo   | percento\nAmici    | 37.5\nFamiglia | 25.0\nLavoro   | 37.5"
+ },
+ "postgresql:MERGE": {
+  "sql": "MERGE INTO gruppi g\nUSING (VALUES (1, 'Parenti'), (99, 'Nuovo')) AS n (id, nome) ON g.id = n.id\nWHEN MATCHED THEN UPDATE SET nome = n.nome\nWHEN NOT MATCHED THEN INSERT (id, nome) VALUES (n.id, n.nome);\nSELECT id, nome FROM gruppi WHERE id IN (1, 99) ORDER BY id;",
+  "esito": "id | nome\n1  | Parenti\n99 | Nuovo"
+ },
+ "postgresql:Lavori in coda": {
+  "sql": "SELECT id FROM chiamate\nORDER BY id LIMIT 1\nFOR UPDATE SKIP LOCKED;",
+  "esito": "id\n1"
+ },
+ "postgresql:Vista conservata": {
+  "sql": "CREATE MATERIALIZED VIEW per_gruppo AS\n  SELECT gruppo, count(*) AS quanti FROM contatti GROUP BY gruppo;\nREFRESH MATERIALIZED VIEW per_gruppo;\nSELECT count(*) AS righe FROM per_gruppo;",
+  "esito": "righe\n3"
+ },
+ "postgresql:Elenco delle tabelle": {
+  "sql": "SELECT table_name FROM information_schema.tables\nWHERE table_schema = current_schema()\nORDER BY table_name;",
+  "esito": "table_name\nchiamate\ncontatti\ngruppi"
+ },
+ "postgresql:Ora dell’ultima modifica": {
+  "sql": "ALTER TABLE gruppi ADD COLUMN cambiato TIMESTAMPTZ;\nCREATE FUNCTION segna_ora() RETURNS trigger LANGUAGE plpgsql AS $$\nBEGIN\n  NEW.cambiato = now();\n  RETURN NEW;\nEND $$;\nCREATE TRIGGER ora BEFORE UPDATE ON gruppi\n  FOR EACH ROW EXECUTE FUNCTION segna_ora();\nUPDATE gruppi SET nome = 'Parenti' WHERE id = 1\nRETURNING cambiato IS NOT NULL AS segnata;",
+  "esito": "segnata\ntrue"
+ }
+}

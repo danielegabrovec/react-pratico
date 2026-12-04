@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Pratico</title>
+<meta name="description" content="Costruisci una rubrica con React, un file alla volta.">
+<meta name="author" content="Daniele Gabrovec">
+<link rel="icon" href="{{ICONA}}">
+<style>{{STILE}}</style>
+</head>
+<body>
+<nav id="linguette" aria-label="Parti del libro">
+  <a class="casa" href="#inizio" aria-label="Copertina"><img src="{{ICONA}}" alt="" width="34" height="34"></a>
+  <div id="gruppi">
+  {{LINGUETTE}}
+  </div>
+  <button type="button" id="apri-cerca" title="Cerca nel libro (tasto /)">Cerca</button>
+  <button type="button" id="tema" title="Cambia tema chiaro o scuro">Tema</button>
+</nav>
+<div id="indice" popover></div>
+
+<main id="testo" tabindex="-1">
+{{PAGINE}}
+</main>
+
+<aside id="banco" data-vista="app" aria-label="Il progetto a questo punto">
+  <header>
+    <div id="viste" role="tablist">
+      <button type="button" role="tab" data-vista="app" aria-selected="true">App</button>
+      <button type="button" role="tab" data-vista="file" aria-selected="false">File</button>
+      <button type="button" role="tab" data-vista="approfondimento" aria-selected="false">Spiegazione</button>
+    </div>
+    <div class="tasti">
+      <button type="button" id="ricarica" title="Annulla le tue modifiche e fa ripartire l’app">Ricomincia</button>
+      <button type="button" id="allarga">Allarga</button>
+      <button type="button" id="chiudi">Chiudi</button>
+    </div>
+  </header>
+  <section id="app">
+    <form id="vai"><label for="indirizzo">Indirizzo</label><input id="indirizzo" value="/" autocomplete="off" spellcheck="false"></form>
+    <p id="errore" role="alert" hidden></p>
+    <iframe title="La rubrica a questo punto del lavoro"></iframe>
+  </section>
+  <section id="file">
+    <div id="albero"></div>
+    <div id="foglio">
+      <div class="testa"><span id="nome-file"></span><span class="tasti"><button type="button" id="vedi-js" hidden>Vedi il JavaScript</button><button type="button" id="modifica" hidden>Modifica</button></span></div>
+      <div id="carta"><div id="strati"><pre id="sorgente"></pre><textarea id="area" hidden spellcheck="false" aria-label="Codice del file"></textarea></div></div>
+    </div>
+  </section>
+  <section id="approfondimento"><div id="spiegazione"><p>Nel codice dei capitoli premi una parola sottolineata, per esempio <code>=&gt;</code> o <code>await</code>. La spiegazione compare qui.</p></div></section>
+</aside>
+<button type="button" id="apri-banco">Vedi l’app</button>
+
+<div id="pannello" popover="manual" role="dialog" aria-label="Tabelle">
+  <header title="Trascina per spostare"><strong>Tabelle</strong><span class="tasti"><button type="button" data-fa="pagina">A tutta pagina</button><button type="button" data-fa="chiudi">Chiudi</button></span></header>
+  <div></div>
+</div>
+<div id="fumetto" popover></div>
+<dialog id="cerca"><input type="search" placeholder="Cerca nel libro" aria-label="Cerca nel libro"><ul></ul></dialog>
+
+<script type="application/json" id="dati">{{DATI}}</script>
+<script type="text/plain" id="pacchetti">{{PACCHETTI}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

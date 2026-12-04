@@ -1,0 +1,6 @@
+:root {
+  --blu: light-dark(#2f6b3c, #9bd3a6);
+  --blu-chiaro: light-dark(#e0efe3, #24402b);
+  --sfondo: light-dark(#f1f6f1, #131d16);
+  --raggio: 22px;
+}

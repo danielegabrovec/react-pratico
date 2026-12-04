@@ -1,0 +1,21 @@
+import { Route, Routes } from 'react-router'
+import { Cornice } from './componenti'
+import Contatti from './pagine/Contatti/Contatti.jsx'
+import Impostazioni from './pagine/Impostazioni/Impostazioni.jsx'
+import NonTrovata from './pagine/NonTrovata/NonTrovata.jsx'
+import Preferiti from './pagine/Preferiti/Preferiti.jsx'
+
+function App() {
+  return (
+    <Routes>
+      <Route element={<Cornice />}>
+        <Route path="/" element={<Contatti />} />
+        <Route path="/preferiti" element={<Preferiti />} />
+        <Route path="/impostazioni" element={<Impostazioni />} />
+        <Route path="*" element={<NonTrovata />} />
+      </Route>
+    </Routes>
+  )
+}
+
+export default App

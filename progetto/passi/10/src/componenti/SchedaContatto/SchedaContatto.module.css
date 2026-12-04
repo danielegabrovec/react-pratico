@@ -1,0 +1,39 @@
+.scheda {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--foglio);
+  border: 1px solid var(--riga);
+  border-radius: var(--raggio);
+}
+
+.testo {
+  flex: 1;
+  min-width: 0;
+}
+
+.nome {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.telefono {
+  color: var(--tenue);
+}
+
+.stella {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--giallo);
+  background: transparent;
+  cursor: pointer;
+}
+
+.stella:hover {
+  background: var(--sfondo);
+}

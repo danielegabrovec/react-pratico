@@ -1,0 +1,28 @@
+.scheda {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  background: var(--foglio);
+  border: 1px solid var(--riga);
+  border-radius: var(--raggio);
+}
+
+.iniziali {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: white;
+  font-weight: 600;
+}
+
+.nome {
+  font-size: 1.1rem;
+}
+
+.telefono {
+  color: var(--tenue);
+}

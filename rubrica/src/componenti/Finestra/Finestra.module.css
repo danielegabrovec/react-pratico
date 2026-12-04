@@ -1,0 +1,17 @@
+.finestra {
+  width: min(420px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--riga);
+  border-radius: calc(var(--raggio) * 1.6);
+  color: var(--inchiostro);
+  background: var(--foglio);
+}
+
+.finestra::backdrop {
+  background: rgb(15 26 36 / 55%);
+}
+
+.titolo {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}

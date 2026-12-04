@@ -1,0 +1,25 @@
+.campo {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.casella {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  background: var(--foglio);
+  border: 1px solid var(--riga);
+  border-radius: var(--raggio);
+  font-weight: 400;
+}
+
+.casella[aria-invalid='true'] {
+  border-color: var(--rosso);
+}
+
+.errore {
+  color: var(--rosso);
+  font-size: 0.92rem;
+  font-weight: 400;
+}

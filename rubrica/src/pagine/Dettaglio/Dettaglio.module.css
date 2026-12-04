@@ -1,0 +1,47 @@
+.azioni {
+  display: flex;
+  gap: 8px;
+}
+
+.foglio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px;
+  background: var(--foglio);
+  border: 1px solid var(--riga);
+  border-radius: var(--raggio);
+}
+
+.dati {
+  display: grid;
+  flex: 1;
+  grid-template-columns: max-content 1fr;
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.dati dt {
+  color: var(--tenue);
+}
+
+.dati dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.azione {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blu);
+}
+
+.scelta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}

@@ -1,0 +1,12 @@
+.elenco {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+
+.vuoto {
+  padding: 24px 0;
+  color: var(--tenue);
+}
